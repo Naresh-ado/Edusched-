@@ -1,0 +1,58 @@
+{
+  "name": "Substitution",
+  "type": "object",
+  "properties": {
+    "schedule_id": {
+      "type": "string",
+      "description": "ID of the original scheduled class"
+    },
+    "absent_faculty_id": {
+      "type": "string",
+      "description": "ID of the absent faculty member"
+    },
+    "substitute_faculty_id": {
+      "type": "string",
+      "description": "ID of the substitute faculty member"
+    },
+    "reason": {
+      "type": "string",
+      "description": "Reason for substitution"
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date of substitution"
+    },
+    "urgency": {
+      "type": "string",
+      "enum": [
+        "immediate",
+        "same_day",
+        "advance"
+      ],
+      "description": "Urgency level of substitution"
+    },
+    "confidence_score": {
+      "type": "number",
+      "description": "AI confidence score for substitute match (0-100)"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "approved",
+        "rejected",
+        "completed"
+      ],
+      "default": "pending",
+      "description": "Status of substitution request"
+    }
+  },
+  "required": [
+    "schedule_id",
+    "absent_faculty_id",
+    "substitute_faculty_id",
+    "reason",
+    "date"
+  ]
+}

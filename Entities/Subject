@@ -1,0 +1,110 @@
+{
+  "name": "Subject",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Subject name"
+    },
+    "code": {
+      "type": "string",
+      "description": "Subject code (e.g., CS101)"
+    },
+    "department": {
+      "type": "string",
+      "enum": [
+        "Computer Science",
+        "Mathematics",
+        "Physics",
+        "Chemistry",
+        "Biology",
+        "English",
+        "History",
+        "Economics",
+        "Psychology",
+        "Engineering"
+      ],
+      "description": "Department offering the subject"
+    },
+    "semester": {
+      "type": "string",
+      "enum": [
+        "Semester 1",
+        "Semester 2",
+        "Semester 3",
+        "Semester 4",
+        "Semester 5",
+        "Semester 6",
+        "Semester 7",
+        "Semester 8"
+      ],
+      "description": "The semester this subject is offered in"
+    },
+    "section": {
+      "type": "string",
+      "enum": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "description": "The section this subject is for"
+    },
+    "credits": {
+      "type": "number",
+      "description": "Credit hours for the subject"
+    },
+    "hours_per_week": {
+      "type": "number",
+      "description": "Required teaching hours per week"
+    },
+    "room_requirements": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "lecture_hall",
+          "laboratory",
+          "seminar_room",
+          "computer_lab",
+          "auditorium",
+          "library"
+        ]
+      },
+      "description": "Required room types for the subject"
+    },
+    "equipment_requirements": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "projector",
+          "computer",
+          "whiteboard",
+          "smartboard",
+          "lab_equipment",
+          "audio_system",
+          "video_conferencing"
+        ]
+      },
+      "description": "Required equipment for the subject"
+    },
+    "student_batch": {
+      "type": "string",
+      "description": "Target student batch (e.g., 'CS Year 1', 'Math Year 2')"
+    },
+    "enrollment_forecast": {
+      "type": "number",
+      "description": "Predicted number of students"
+    }
+  },
+  "required": [
+    "name",
+    "code",
+    "department",
+    "semester",
+    "section",
+    "credits",
+    "hours_per_week"
+  ]
+}

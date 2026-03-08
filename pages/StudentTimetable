@@ -1,0 +1,55 @@
+import React, { useState, useEffect, useCallback } from 'react';
+import { Schedule } from '@/entities/Schedule';
+import { Subject } from '@/entities/Subject';
+import { Classroom } from '@/entities/Classroom';
+import { Faculty } from '@/entities/Faculty';
+import { useAppContext } from '../components/AppContext';
+import SchedulePreview from '../components/scheduler/SchedulePreview';
+
+export default function StudentTimetablePage() {
+  const { selectedDepartment, selectedSemester, selectedSection, userRole } = useAppContext();
+  const [schedule, setSchedule] = useState([]);
+  const [entities, setEntities] = useState({ faculty: [], classrooms: [], subjects: [] });
+
+  const loadData = useCallback(async () => {
+    if (userRole !== 'student' || !selectedDepartment || !selectedSemester || !selectedSection) return;
+
+    const subjects = await Subject.filter({ 
+      department: selectedDepartment, 
+      semester: selectedSemester,
+      section: selectedSection
+    });
+    if (subjects.length === 0) {
+        setSchedule([]);
+        setEntities({ faculty: [], classrooms: [], subjects: [] });
+        return;
+    }
+    const subjectIds = subjects.map(s => s.id);
+    
+    const schedules = await Schedule.filter({ subject_id: { $in: subjectIds } });
+    const facultyIds = schedules.map(s => s.faculty_id);
+    const classroomIds = schedules.map(s => s.classroom_id);
+
+    const [faculty, classrooms] = await Promise.all([
+      Faculty.filter({id: {$in: facultyIds}}),
+      Classroom.filter({id: {$in: classroomIds}})
+    ]);
+    
+    setSchedule(schedules);
+    setEntities({ faculty, classrooms, subjects });
+
+  }, [userRole, selectedDepartment, selectedSemester, selectedSection]);
+
+  useEffect(() => {
+    loadData();
+  }, [loadData]);
+
+  return (
+    <div className="space-y-6">
+      <h1 className="text-3xl font-bold text-gray-800">
+        My Timetable for {selectedDepartment} - {selectedSemester} - Section {selectedSection}
+      </h1>
+      <SchedulePreview schedule={schedule} entities={entities} />
+    </div>
+  );
+}

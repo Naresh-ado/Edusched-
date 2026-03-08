@@ -1,0 +1,88 @@
+{
+  "name": "Faculty",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Faculty member's full name"
+    },
+    "email": {
+      "type": "string",
+      "description": "Faculty email address"
+    },
+    "department": {
+      "type": "string",
+      "enum": [
+        "Computer Science",
+        "Mathematics",
+        "Physics",
+        "Chemistry",
+        "Biology",
+        "English",
+        "History",
+        "Economics",
+        "Psychology",
+        "Engineering"
+      ],
+      "description": "Department the faculty belongs to"
+    },
+    "subjects": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "List of subjects the faculty can teach"
+    },
+    "max_hours_per_week": {
+      "type": "number",
+      "default": 20,
+      "description": "Maximum teaching hours per week"
+    },
+    "preferred_time_slots": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "09:00-10:00",
+          "10:00-11:00",
+          "11:00-12:00",
+          "12:00-13:00",
+          "14:00-15:00",
+          "15:00-16:00",
+          "16:00-17:00"
+        ]
+      },
+      "description": "Preferred teaching time slots"
+    },
+    "unavailable_days": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday"
+        ]
+      },
+      "description": "Days when faculty is not available"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "on_leave",
+        "inactive"
+      ],
+      "default": "active",
+      "description": "Current status of the faculty member"
+    }
+  },
+  "required": [
+    "name",
+    "email",
+    "department"
+  ]
+}

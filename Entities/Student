@@ -1,0 +1,80 @@
+{
+  "name": "Student",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Student's full name"
+    },
+    "email": {
+      "type": "string",
+      "description": "Student's email address"
+    },
+    "phone_number": {
+      "type": "string",
+      "description": "Student's phone number for SMS notifications"
+    },
+    "department": {
+      "type": "string",
+      "enum": [
+        "Computer Science",
+        "Mathematics",
+        "Physics",
+        "Chemistry",
+        "Biology",
+        "English",
+        "History",
+        "Economics",
+        "Psychology",
+        "Engineering"
+      ],
+      "description": "Department the student belongs to"
+    },
+    "semester": {
+      "type": "string",
+      "enum": [
+        "Semester 1",
+        "Semester 2",
+        "Semester 3",
+        "Semester 4",
+        "Semester 5",
+        "Semester 6",
+        "Semester 7",
+        "Semester 8"
+      ],
+      "description": "The semester the student is in"
+    },
+    "section": {
+      "type": "string",
+      "enum": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "description": "The student's section"
+    },
+    "student_batch": {
+      "type": "string",
+      "description": "The batch the student belongs to (e.g., 'CS Year 1')"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "enrolled",
+        "graduated",
+        "inactive"
+      ],
+      "default": "enrolled",
+      "description": "Current status of the student"
+    }
+  },
+  "required": [
+    "name",
+    "email",
+    "department",
+    "semester",
+    "section",
+    "student_batch"
+  ]
+}

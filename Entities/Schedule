@@ -1,0 +1,76 @@
+{
+  "name": "Schedule",
+  "type": "object",
+  "properties": {
+    "semester": {
+      "type": "string",
+      "description": "Semester identifier (e.g., 'Fall 2024')"
+    },
+    "faculty_id": {
+      "type": "string",
+      "description": "ID of the faculty member"
+    },
+    "subject_id": {
+      "type": "string",
+      "description": "ID of the subject"
+    },
+    "classroom_id": {
+      "type": "string",
+      "description": "ID of the classroom"
+    },
+    "day": {
+      "type": "string",
+      "enum": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday"
+      ],
+      "description": "Day of the week"
+    },
+    "time_slot": {
+      "type": "string",
+      "enum": [
+        "09:00-10:00",
+        "10:00-11:00",
+        "11:00-12:00",
+        "12:00-13:00",
+        "14:00-15:00",
+        "15:00-16:00",
+        "16:00-17:00"
+      ],
+      "description": "Time slot for the class"
+    },
+    "optimization_score": {
+      "type": "number",
+      "description": "AI-generated optimization score (0-100)"
+    },
+    "conflicts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "List of detected conflicts"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "cancelled",
+        "substituted"
+      ],
+      "default": "active",
+      "description": "Status of the scheduled class"
+    }
+  },
+  "required": [
+    "semester",
+    "faculty_id",
+    "subject_id",
+    "classroom_id",
+    "day",
+    "time_slot"
+  ]
+}

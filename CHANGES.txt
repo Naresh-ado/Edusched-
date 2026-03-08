@@ -1,0 +1,115 @@
+================================================================================
+ EDUSCHED - CHANGES LOG
+ All modifications made to convert the project into a complete, ready-to-use app
+ Date: 2026-03-08
+================================================================================
+
+1. PROJECT INFRASTRUCTURE (New Files Created)
+   ──────────────────────────────────────────
+   • package.json          - Node.js project config with React, Vite, Tailwind, 
+                             lucide-react, react-router-dom dependencies
+   • vite.config.js        - Vite bundler config with '@' path alias → './src'
+   • tailwind.config.js    - Tailwind CSS config with custom border-radius tokens
+   • postcss.config.js     - PostCSS config for Tailwind processing
+   • index.html            - HTML entry point with Inter font from Google Fonts
+   • src/main.jsx          - React app entry: ReactDOM.createRoot + BrowserRouter
+   • src/App.jsx            - Routes for all 11 pages wrapped in Layout component
+   • src/index.css          - Base CSS with Tailwind directives
+
+2. FILE RESTRUCTURING
+   ──────────────────
+   • All source files moved from root-level directories into src/ directory
+   • All extensionless files renamed with .jsx extensions
+   • Entity JSON schemas remain in Entities/ for reference (not imported anymore)
+
+3. MISSING MODULES CREATED
+   ────────────────────────
+   src/utils.js
+     - createPageUrl() function mapping page names to URL route paths
+
+   src/entities/all.js
+     - Entity class with localStorage-based CRUD: list(), filter(), create(),
+       bulkCreate(), update(), delete(), schema()
+     - filter() supports $in operator for array matching
+     - Exports: Faculty, Classroom, Subject, Schedule, Student, Substitution
+
+   src/entities/{Faculty,Classroom,Subject,Schedule,Student,Substitution}.js
+     - Individual re-export files for each entity (matching import patterns)
+
+   src/integrations/Core.js
+     - Mock InvokeLLM(): returns sample schedule data after 2s delay
+     - Mock UploadFile(): simulates file upload
+     - Mock ExtractDataFromUploadedFile(): simulates data extraction
+     - Mock SendEmail(): logs email to console
+
+   src/components/ui/ (9 shadcn/ui component stubs):
+     - button.jsx   - Button with variant (default/outline/ghost) and size support
+     - badge.jsx    - Badge with variant support
+     - card.jsx     - Card, CardHeader, CardTitle, CardContent, CardFooter
+     - select.jsx   - Select, SelectTrigger, SelectValue, SelectContent, SelectItem
+                      (with click-outside-to-close behavior)
+     - progress.jsx - Animated progress bar with gradient fill
+     - input.jsx    - Styled text input
+     - label.jsx    - Form label
+     - switch.jsx   - Toggle switch with animated thumb
+     - checkbox.jsx - Checkbox with SVG checkmark
+
+4. BUG FIXES
+   ──────────
+   AppContext (components/AppContext)
+     BEFORE: Only exported selectedDepartment, selectedSemester, selectedSection
+     AFTER:  Added 'user' object and 'userRole' state (needed by MySchedule
+             and StudentTimetable pages)
+
+   SchedulePreview (components/scheduler/SchedulePreview)
+     BEFORE: Was an EXACT DUPLICATE of OptimizationSettings (copy-paste error)
+     AFTER:  Completely rewritten as a proper weekly timetable grid component
+             with days as columns, time slots as rows, showing subject/faculty/
+             classroom for each scheduled class
+
+   DataUploader (components/management/DataUploader)
+     BEFORE: Imported UploadFile & ExtractDataFromUploadedFile from @/integrations/Core
+             (platform-specific APIs that don't work standalone)
+     AFTER:  Rewritten with built-in CSV parsing using FileReader API
+
+   WorkloadViewer (pages/WorkloadViewer)
+     BEFORE: Used recharts library (BarChart, ResponsiveContainer, etc.)
+     AFTER:  Replaced recharts with CSS-based bar charts to eliminate external
+             dependency. Changed property names from 'Assigned Hours' (with spaces)
+             to 'assignedHours' (camelCase) for consistency.
+
+   MySchedule (pages/MySchedule)
+     BEFORE: Referenced { user } from useAppContext() which didn't exist
+     AFTER:  Works with the new user object in AppContext, added null-safety
+             and a proper empty state when no faculty profile is found
+
+   StudentTimetable (pages/StudentTimetable)
+     BEFORE: Referenced { userRole } from useAppContext() and blocked non-students
+     AFTER:  Removed role-based gating (standalone app, all users see the timetable)
+             Added null-safety for empty filter results
+
+   Layout.js
+     - Fixed rounded-12 → rounded-xl (not a valid Tailwind class)
+     - Fixed rounded-16 → rounded-2xl
+     - Fixed rounded-8 → rounded-lg
+     - Fixed rounded-6 → rounded-md
+     - Fixed SelectValue to display the currently selected value
+     - Renamed app title from "ClayTime" to "EduSched"
+
+   Substitutions (pages/Substitutions)
+     BEFORE: Called SendEmail() for every student (platform API)
+     AFTER:  Removed SendEmail calls, simplified to just create Substitution record
+
+   All Files
+     - Fixed import paths from @/entities/* to use the new module structure
+     - Fixed import paths from @/integrations/Core
+     - Fixed import paths from @/components/ui/*
+     - Changed relative component imports to use .jsx extensions
+
+5. REMOVED DEPENDENCY
+   ──────────────────
+   • recharts - Removed from package.json (replaced with CSS-based visualization)
+
+================================================================================
+ END OF CHANGES
+================================================================================

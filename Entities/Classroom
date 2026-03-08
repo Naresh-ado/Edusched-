@@ -1,0 +1,73 @@
+{
+  "name": "Classroom",
+  "type": "object",
+  "properties": {
+    "room_number": {
+      "type": "string"
+    },
+    "building": {
+      "type": "string"
+    },
+    "department": {
+      "type": "string",
+      "enum": [
+        "Computer Science",
+        "Mathematics",
+        "Physics",
+        "Chemistry",
+        "Biology",
+        "English",
+        "History",
+        "Economics",
+        "Psychology",
+        "Engineering",
+        "General"
+      ],
+      "default": "General"
+    },
+    "capacity": {
+      "type": "number"
+    },
+    "room_type": {
+      "type": "string",
+      "enum": [
+        "lecture_hall",
+        "laboratory",
+        "seminar_room",
+        "computer_lab",
+        "auditorium",
+        "library"
+      ]
+    },
+    "equipment": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "projector",
+          "computer",
+          "whiteboard",
+          "smartboard",
+          "lab_equipment",
+          "audio_system",
+          "video_conferencing"
+        ]
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "available",
+        "maintenance",
+        "occupied"
+      ],
+      "default": "available"
+    }
+  },
+  "required": [
+    "room_number",
+    "building",
+    "capacity",
+    "room_type"
+  ]
+}
